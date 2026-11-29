@@ -89,6 +89,7 @@ function mostrarProdutos(lista) {
     for (const produto of lista) {
         const li = document.createElement("li");
         li.classList.add("produto");
+        li.dataset.nome = produto.nome;
 
         // produto acima de R$ 100 ganha destaque
         if (produto.preco > 100) {
@@ -111,11 +112,50 @@ function mostrarProdutos(lista) {
 const nomes = produtos.map(produto => produto.nome);
 console.log("Nomes: " + nomes.join(", "));
 
-// filter: pega só os produtos até R$ 100
-const ateCemReais = produtos.filter(produto => produto.preco <= 100);
+// ===== Aula 12: eventos =====
 
-// mostra na tela
-mostrarProdutos(produtos);
-
+const busca = document.getElementById("busca");
 const resumo = document.getElementById("resumo");
-resumo.textContent = produtos.length + " produtos - " + ateCemReais.length + " até R$ 100 - total " + formatarPreco(calcularTotal(produtos));
+const escolhido = document.getElementById("escolhido");
+const listaProdutos = document.getElementById("lista-produtos");
+
+// render: redesenha a lista e o resumo
+function render() {
+    const texto = busca.value.toLowerCase();
+
+    // filter: só os produtos que têm o texto da busca no nome
+    const lista = produtos.filter(produto => produto.nome.toLowerCase().includes(texto));
+
+    // filter: só os produtos até R$ 100
+    const ateCemReais = lista.filter(produto => produto.preco <= 100);
+
+    mostrarProdutos(lista);
+    resumo.textContent = lista.length + " produtos - " + ateCemReais.length + " até R$ 100 - total " + formatarPreco(calcularTotal(lista));
+}
+
+// busca: roda o render a cada letra digitada
+busca.addEventListener("input", render);
+
+// delegação: um só evento na lista inteira
+listaProdutos.addEventListener("click", function (event) {
+    const item = event.target.closest(".produto");
+    if (item) {
+        escolhido.textContent = "Produto escolhido: " + item.dataset.nome;
+    }
+});
+
+// botão hambúrguer: abre e fecha o menu no celular
+const menuBotao = document.querySelector(".menu-botao");
+const menuLista = document.getElementById("menu-lista");
+
+menuBotao.addEventListener("click", function () {
+    menuLista.classList.toggle("aberto");
+
+    if (menuLista.classList.contains("aberto")) {
+        menuBotao.setAttribute("aria-expanded", "true");
+    } else {
+        menuBotao.setAttribute("aria-expanded", "false");
+    }
+});
+
+render();
