@@ -66,3 +66,56 @@ while (i < produtos.length) {
 console.log("Total de produtos: " + produtos.length);
 console.log("Soma dos preços: R$ " + total);
 console.log("Produtos até R$ 100: " + ateCem);
+
+// ===== Aula 11: funções e DOM =====
+
+// função que calcula: soma os preços da lista
+function calcularTotal(lista) {
+    // soma só existe dentro desta função (escopo local)
+    const soma = lista.reduce((acumulado, produto) => acumulado + Number(produto.preco), 0);
+    return soma;
+}
+
+// função que formata: 80 vira "R$ 80,00"
+function formatarPreco(valor) {
+    return "R$ " + valor.toFixed(2).replace(".", ",");
+}
+
+// função que desenha os cards na tela
+function mostrarProdutos(lista) {
+    const ul = document.getElementById("lista-produtos");
+    ul.textContent = "";
+
+    for (const produto of lista) {
+        const li = document.createElement("li");
+        li.classList.add("produto");
+
+        // produto acima de R$ 100 ganha destaque
+        if (produto.preco > 100) {
+            li.classList.add("destaque");
+        }
+
+        const nome = document.createElement("h3");
+        nome.textContent = produto.nome;
+
+        const preco = document.createElement("p");
+        preco.textContent = formatarPreco(produto.preco);
+
+        li.appendChild(nome);
+        li.appendChild(preco);
+        ul.appendChild(li);
+    }
+}
+
+// map: cria uma lista só com os nomes
+const nomes = produtos.map(produto => produto.nome);
+console.log("Nomes: " + nomes.join(", "));
+
+// filter: pega só os produtos até R$ 100
+const ateCemReais = produtos.filter(produto => produto.preco <= 100);
+
+// mostra na tela
+mostrarProdutos(produtos);
+
+const resumo = document.getElementById("resumo");
+resumo.textContent = produtos.length + " produtos - " + ateCemReais.length + " até R$ 100 - total " + formatarPreco(calcularTotal(produtos));
