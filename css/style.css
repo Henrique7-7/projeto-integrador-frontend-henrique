@@ -178,20 +178,9 @@ th {
     font-size: 1.5rem;
 }
 
-/* ===== Cards dos produtos ===== */
-#lista-produtos {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    list-style: none;
-    margin-bottom: 1rem;
-}
-
+/* ===== Produtos do catálogo ===== */
 .produto {
-    background-color: var(--roxo);
-    color: var(--fundo);
-    padding: 1rem;
-    border-radius: 8px;
+    margin-bottom: 1rem;
 }
 
 .produto h3 {
@@ -200,15 +189,11 @@ th {
 
 /* produtos acima de R$ 100 */
 .destaque {
-    background-color: var(--rosa);
+    color: var(--rosa);
 }
 
 /* ===== Celular ===== */
 @media (max-width: 600px) {
-    #lista-produtos {
-        grid-template-columns: 1fr;
-    }
-
     .menu-botao {
         display: block;
     }
