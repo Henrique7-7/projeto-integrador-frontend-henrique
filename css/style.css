@@ -14,7 +14,7 @@
 /* font-size em rem: rem é relativo ao tamanho padrão do navegador (16px).
    Se a pessoa aumentar a fonte nas configurações, o site acompanha. */
 body {
-    background-color: var(--verde);
+    background-color: var(--fundo);
     color: var(--roxo);
     font-family: var(--fonte-texto);
     font-size: 1rem;
@@ -36,16 +36,13 @@ h2 {
 }
 /* ===== Seções (classe reutilizável + box model) ===== */
 .secao {
-    background-color: var(--fundo);
     padding: 1rem;
-    border: 1px solid var(--lilas);
     margin: 1rem;
-    border-radius: 8px;
 }
 
-/* ID: só a seção de produtos tem borda rosa */
-#produtos {
-    border-color: var(--rosa);
+/* ID: só o título da seção de produtos fica rosa */
+#produtos h2 {
+    color: var(--rosa);
 }
 
 /* ===== Lista ===== */
@@ -95,4 +92,28 @@ th {
     border: none;
     border-radius: 8px;
     font-size: 1rem;
+}
+
+/* ===== Galeria (Grid) ===== */
+/* 3 colunas do mesmo tamanho */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.galeria img {
+    width: 100%;
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+
+/* a foto aumenta quando passa o mouse */
+.galeria img:hover {
+    transform: scale(1.05);
+}
+
+/* pseudo-classe estrutural: só o primeiro item da lista fica em negrito */
+.secao li:first-child {
+    font-weight: bold;
 }
