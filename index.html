@@ -68,9 +68,9 @@
     <p id="resumo" aria-live="polite"></p>
     <p id="escolhido"></p>
 </section>
-<a class="link-externo" href="https://www.gov.br/saude/pt-br/composicao/saps/academia-da-saude" target="_blank" rel="noopener noreferrer">
-    Saiba mais sobre atividade física
-</a>
+<p class="secao">
+    <a class="link-externo" href="https://www.gov.br/saude/pt-br/composicao/saps/academia-da-saude" target="_blank" rel="noopener noreferrer">Saiba mais sobre atividade física</a>
+</p>
 <section class="secao" id="imagens">
     <h2>Imagens</h2>
     <div class="galeria">
@@ -113,23 +113,24 @@
 
 </select>
 
-<p>Tamanho:</p>
+<fieldset>
+    <legend>Tamanho</legend>
 
-<label for="tamanho-p">
-    <input type="radio" id="tamanho-p" name="tamanho" value="p">
-    P
-</label>
+    <label for="tamanho-p">
+        <input type="radio" id="tamanho-p" name="tamanho" value="p">
+        P
+    </label>
 
-<label for="tamanho-m">
-    <input type="radio" id="tamanho-m" name="tamanho" value="m">
-    M
-</label>
+    <label for="tamanho-m">
+        <input type="radio" id="tamanho-m" name="tamanho" value="m">
+        M
+    </label>
 
-<label for="tamanho-g">
-    <input type="radio" id="tamanho-g" name="tamanho" value="g">
-    G
-    
-</label>
+    <label for="tamanho-g">
+        <input type="radio" id="tamanho-g" name="tamanho" value="g">
+        G
+    </label>
+</fieldset>
 
 <label for="nota">Avaliação:</label>
 <input type="number" id="nota" name="nota" min="1" max="5">
